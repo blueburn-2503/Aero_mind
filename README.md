@@ -57,6 +57,3 @@ Python, FastAPI, JavaScript and web-based 3D visualization.
 
 The AeroMind directory contains the application source code, algorithm implementations, tests and supporting documentation.
 
-## Academic Project
-
-Developed as a group project for the AI with Python course.
