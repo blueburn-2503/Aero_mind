@@ -1,0 +1,238 @@
+{
+  "created_at": "2026-11-20T07:50:54+00:00",
+  "network": {
+    "airports": 90,
+    "corridors": 323
+  },
+  "route_cases": [
+    {
+      "origin": "MAA",
+      "destination": "SCL",
+      "via": [],
+      "weather": "clear",
+      "algorithm": "ucs",
+      "cost": 1315.61,
+      "explored_states": 89,
+      "generated_states": 123,
+      "decision_events": 725,
+      "time_ms": 3.8978
+    },
+    {
+      "origin": "MAA",
+      "destination": "SCL",
+      "via": [],
+      "weather": "clear",
+      "algorithm": "astar",
+      "cost": 1315.61,
+      "explored_states": 28,
+      "generated_states": 60,
+      "decision_events": 230,
+      "time_ms": 0.9575
+    },
+    {
+      "origin": "MAA",
+      "destination": "SCL",
+      "via": [],
+      "weather": "clear",
+      "algorithm": "greedy",
+      "cost": 1597.56,
+      "explored_states": 5,
+      "generated_states": 36,
+      "decision_events": 52,
+      "time_ms": 0.7403
+    },
+    {
+      "origin": "SYD",
+      "destination": "JFK",
+      "via": [
+        "LAX",
+        "DFW"
+      ],
+      "weather": "clear",
+      "algorithm": "ucs",
+      "cost": 1172.09,
+      "explored_states": 58,
+      "generated_states": 91,
+      "decision_events": 444,
+      "time_ms": 2.9567
+    },
+    {
+      "origin": "SYD",
+      "destination": "JFK",
+      "via": [
+        "LAX",
+        "DFW"
+      ],
+      "weather": "clear",
+      "algorithm": "astar",
+      "cost": 1172.09,
+      "explored_states": 7,
+      "generated_states": 28,
+      "decision_events": 37,
+      "time_ms": 1.4448
+    },
+    {
+      "origin": "SYD",
+      "destination": "JFK",
+      "via": [
+        "LAX",
+        "DFW"
+      ],
+      "weather": "clear",
+      "algorithm": "greedy",
+      "cost": 1172.09,
+      "explored_states": 6,
+      "generated_states": 28,
+      "decision_events": 31,
+      "time_ms": 1.3938
+    },
+    {
+      "origin": "CJB",
+      "destination": "GAU",
+      "via": [],
+      "weather": "monsoon",
+      "algorithm": "ucs",
+      "cost": 185.66,
+      "explored_states": 22,
+      "generated_states": 36,
+      "decision_events": 177,
+      "time_ms": 0.7525
+    },
+    {
+      "origin": "CJB",
+      "destination": "GAU",
+      "via": [],
+      "weather": "monsoon",
+      "algorithm": "astar",
+      "cost": 185.66,
+      "explored_states": 11,
+      "generated_states": 24,
+      "decision_events": 89,
+      "time_ms": 0.6274
+    },
+    {
+      "origin": "CJB",
+      "destination": "GAU",
+      "via": [],
+      "weather": "monsoon",
+      "algorithm": "greedy",
+      "cost": 239.18,
+      "explored_states": 4,
+      "generated_states": 21,
+      "decision_events": 33,
+      "time_ms": 0.5605
+    },
+    {
+      "origin": "MAA",
+      "destination": "LHR",
+      "via": [
+        "BOM",
+        "DXB"
+      ],
+      "weather": "storm",
+      "algorithm": "ucs",
+      "cost": 716.18,
+      "explored_states": 77,
+      "generated_states": 146,
+      "decision_events": 620,
+      "time_ms": 2.5847
+    },
+    {
+      "origin": "MAA",
+      "destination": "LHR",
+      "via": [
+        "BOM",
+        "DXB"
+      ],
+      "weather": "storm",
+      "algorithm": "astar",
+      "cost": 716.18,
+      "explored_states": 18,
+      "generated_states": 66,
+      "decision_events": 143,
+      "time_ms": 1.7813
+    },
+    {
+      "origin": "MAA",
+      "destination": "LHR",
+      "via": [
+        "BOM",
+        "DXB"
+      ],
+      "weather": "storm",
+      "algorithm": "greedy",
+      "cost": 727.74,
+      "explored_states": 6,
+      "generated_states": 36,
+      "decision_events": 39,
+      "time_ms": 1.6517
+    }
+  ],
+  "pressure_cases": [
+    {
+      "difficulty": "training",
+      "flights": 9,
+      "gates": 14,
+      "mean_delay_minutes": 0.89,
+      "csp_expanded": 9,
+      "csp_pruned": 200,
+      "csp_backtracks": 0,
+      "initial_objective": 158.849,
+      "optimized_objective": 158.849
+    },
+    {
+      "difficulty": "busy",
+      "flights": 18,
+      "gates": 11,
+      "mean_delay_minutes": 6.67,
+      "csp_expanded": 18,
+      "csp_pruned": 1506,
+      "csp_backtracks": 0,
+      "initial_objective": 598.987,
+      "optimized_objective": 598.987
+    },
+    {
+      "difficulty": "peak",
+      "flights": 30,
+      "gates": 8,
+      "mean_delay_minutes": 29.33,
+      "csp_expanded": 30,
+      "csp_pruned": 7010,
+      "csp_backtracks": 0,
+      "initial_objective": 2397.208,
+      "optimized_objective": 2394.942
+    },
+    {
+      "difficulty": "gridlock",
+      "flights": 43,
+      "gates": 6,
+      "mean_delay_minutes": 81.07,
+      "csp_expanded": 43,
+      "csp_pruned": 20565,
+      "csp_backtracks": 0,
+      "initial_objective": 7475.484,
+      "optimized_objective": 7470.952
+    },
+    {
+      "difficulty": "extreme",
+      "flights": 58,
+      "gates": 5,
+      "mean_delay_minutes": 169.48,
+      "csp_expanded": 58,
+      "csp_pruned": 46082,
+      "csp_backtracks": 0,
+      "initial_objective": 19609.28,
+      "optimized_objective": 19593.418
+    }
+  ],
+  "backtracking_challenge": {
+    "solved": true,
+    "expanded": 4,
+    "rejected": 3,
+    "backtracks": 1,
+    "pruned_by_reason": {
+      "runway separation": 2,
+      "gate occupied": 1
+    }
+  }
+}

@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#ecece3"/><title>AEROMIND / AIRPORT OPERATIONS STUDY</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml"/><link rel="stylesheet" href="/static/ops.css"/></head>
+<body><div class="layout">
+<header class="masthead"><a class="logo" href="/" aria-label="AeroMind Home"><span class="mark">✳</span><span>AERO<span>MIND</span><small>INTELLIGENT AIRFIELD SYSTEMS</small></span></a>
+<div class="header-nav" role="tablist" aria-label="Primary workspaces">
+<button class="header-tab active" data-workspace="gate">01 &nbsp; GATE PLANNING</button>
+<button class="header-tab" data-workspace="route">02 &nbsp; FLIGHT ROUTES</button>
+<button class="header-tab lab-nav" data-workspace="lab">03 &nbsp; ALGORITHM ANALYSIS</button>
+</div>
+<div class="header-right"><span class="live-dot"></span><span class="backend-status" id="backendStatus">PYTHON ENGINE / CONNECTING</span><span class="project-stamp">SIM / 2026</span></div></header>
+<div class="workspace">
+<aside class="configuration"><section class="config-for-gate">
+<div class="side-topline"><span>SCENARIO / GATE PLANNING</span><span class="tiny-star">✳</span></div>
+<div class="side-heading">Airport<br><em>ground operations.</em></div>
+<p class="side-copy">Set traffic pressure, assign runway and stand slots, then inspect how each aircraft reaches its gate.</p>
+<label class="control-label" for="difficulty">TRAFFIC DIFFICULTY <span id="levelBadge" class="level-badge">02 / 05</span></label>
+<select id="difficulty" class="field"><option value="training">01 — Training shift</option><option value="busy" selected>02 — Evening wave</option><option value="peak">03 — Peak-hour pressure</option><option value="gridlock">04 — Gate shortage</option><option value="extreme">05 — Recovery challenge</option></select>
+<div class="pressure-label" id="pressureDescription">18 incoming aircraft · 11 gates</div>
+<div class="difficulty-graphic"><div class="difficulty-track" id="difficultyTrack"><span></span><span></span><span></span><span></span><span></span></div><div class="difficulty-values"><span>OPEN</span><span>CONGESTED</span></div></div>
+<div class="two-fields"><div><label class="control-label" for="seed">SCENARIO SEED</label><input type="number" id="seed" min="0" max="100000" value="22" class="field"/></div><div><label class="control-label" for="runwayClosure">RUNWAY CLOSURE</label><select id="runwayClosure" class="field"><option value="">NONE</option><option value="09L">09L</option><option value="09R">09R</option></select></div></div>
+<button id="generate" class="main-action"><span>RUN GATE ALGORITHM</span><strong>↗</strong></button><label class="replay-pace-label" for="gateTraceSpeed">GATE SOLVER REPLAY SPEED <select id="gateTraceSpeed"><option value="3">Slow / 3 decisions/s</option><option value="8" selected>Normal / 8 decisions/s</option><option value="16">16 decisions/s</option><option value="30">Fast / 30 decisions/s</option></select></label>
+<div class="sidebar-divider"></div>
+<div class="section-caption">FLIGHT LABELS</div>
+<label class="flight-label-toggle" for="flightLabelMode"><span><b>FLIGHT 1–N</b><small>Simple numbered aircraft by default</small></span><input id="flightLabelMode" role="switch" type="checkbox" aria-label="Show real-looking simulated callsigns instead of flight numbers"/><span class="switch-track" aria-hidden="true"></span><span class="label-alt">CALLSIGNS</span></label>
+<div class="sidebar-divider"></div>
+<div class="section-caption">CAMERA / LIVE SCENE</div>
+<div class="view-buttons"><button data-camera="eagle" class="active">◈ <span>Eagle view</span></button><button data-camera="apron">▤ <span>Gate apron</span></button><button data-camera="approach">◠ <span>Approach</span></button><button data-camera="tower">⌁ <span>Tower</span></button><button data-camera="follow">✈ <span>Follow plane</span></button></div>
+<div class="sidebar-divider"></div>
+<div class="section-caption">AIRCRAFT SIMULATION</div>
+<div class="time-controls"><button id="play" aria-label="Pause animation">Ⅱ</button><button id="restart" aria-label="Restart simulation">↺</button><select id="speed" class="speed-select"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<div class="clock-row"><span>SIM TIME</span><b id="clock">00:00</b></div>
+<input id="timeline" type="range" min="0" max="160" step=".05" value="0" aria-label="Simulation timeline"/>
+<div class="clock-row secondary"><span>START</span><span id="endClock">END 03:00</span></div>
+<div class="sidebar-hint"><span class="hint-icon">i</span><p><strong>Airport model.</strong> All aircraft, separation rules and travel times are simulated. Select a flight to inspect its assigned stand and actual taxi path.</p></div>
+<div class="sidebar-bottom">EDUCATIONAL SIMULATION · NOT FOR REAL ATC</div>
+</section>
+<section class="config-for-route" hidden>
+  <div class="side-topline"><span>FLIGHT NETWORK / ROUTE INPUTS</span><span class="tiny-star">✳</span></div>
+  <div class="side-heading">Flight<br><em>connection search.</em></div>
+  <p class="side-copy">Choose two airports. AI finds connecting stops automatically unless you explicitly require specific airports.</p>
+  <label class="control-label" for="routeOrigin">DEPARTURE AIRPORT</label>
+  <select id="routeOrigin" class="field" aria-label="Departure airport"></select>
+  <label class="control-label" for="routeGoal">DESTINATION AIRPORT</label>
+  <select id="routeGoal" class="field" aria-label="Destination airport"></select>
+  <div class="route-mode-switch" role="group" aria-label="Connection strategy"><button id="routeAuto" type="button" class="active" aria-pressed="true">◎ AUTO / BEST ROUTE</button><button id="routeManual" type="button" aria-pressed="false">⊕ REQUIRE STOPS</button></div>
+  <p class="route-mode-hint" id="routeModeHint">AI can use intermediate airports when they lower the total travel cost. No detours are forced.</p>
+  <div class="two-fields route-stop-grid" id="routeViaGroup" hidden><div><label class="control-label" for="routeVia1">VIA / OPTIONAL 1</label><select id="routeVia1" class="field"><option value="">No stop</option></select></div>
+  <div><label class="control-label" for="routeVia2">VIA / OPTIONAL 2</label><select id="routeVia2" class="field"><option value="">No stop</option></select></div></div>
+  <label class="control-label" for="routeWeather">SIMULATED WEATHER</label>
+  <select id="routeWeather" class="field"><option value="clear">Clear skies</option><option value="monsoon">Monsoon</option><option value="storm">Storm diversions</option><option value="peak">Peak congestion</option></select>
+  <button id="routePlan" class="main-action"><span>RUN ROUTE SEARCH</span><strong>↗</strong></button>
+  <div id="routeSummary" class="route-summary"><b>Choose a route to start.</b><p>Nothing is pre-recorded. Python searches the flight graph when you click Search.</p></div>
+  <div class="sidebar-divider"></div><div class="section-caption">REPLAY SEARCH METHOD</div>
+  <div class="route-method-buttons"><button data-global-method="ucs">UCS</button><button data-global-method="astar" class="active">A*</button><button data-global-method="greedy">GREEDY</button></div>
+  <div class="section-caption" style="margin-top:15px">SEARCH EXECUTION / REPLAY</div><div class="route-play-controls"><button id="globalPlayback">▶ PLAY</button><button id="routePrev" title="Previous search decision">‹</button><button id="routeNext" title="Next search decision">›</button><input id="globalSlider" type="range" min="0" max="0" value="0"/><span id="routeStepLabel">0 / 0</span></div>
+  <label class="replay-pace-label" for="globalSpeed">DECISION PLAYBACK SPEED <select id="globalSpeed"><option value="5">Slow / 5 per sec</option><option value="12">12 per sec</option><option value="20" selected>Normal / 20 per sec</option><option value="35">35 per sec</option><option value="60">Fast / 60 per sec</option></select></label>
+  <div class="sidebar-hint"><span class="hint-icon">i</span><p><strong>Travel vs. simulation.</strong> Python computes quickly; the visualization intentionally replays the recorded search decisions at a readable pace.</p></div>
+</section>
+</aside>
+<main class="map-column"><div class="map-toolbar"><div><div class="crumb">AEROMIND / <span id="workspaceLabel">GROUND OPERATIONS</span></div><h1 id="viewTitle">Gate assignments and aircraft movement</h1></div><div class="toolbar-tags"><span>SIMULATED NETWORK</span><b id="frameRate">3D VIEW</b></div></div>
+<div class="map-shell"><canvas id="airfieldCanvas" aria-label="Live interactive 3D airport view"></canvas><canvas id="globeCanvas" aria-label="Interactive globe for flight route algorithms" style="display:none"></canvas><div class="route-map-card" id="routeMapCard" hidden aria-live="polite"></div><div id="sceneLabels" class="airport-labels globe-labels" style="display:none"></div><div id="airportLabels" class="airport-labels"></div><div id="labMapOverlay" class="lab-map-overlay" hidden></div>
+<div id="gateSearchHud" class="gate-search-hud" hidden aria-live="off"><div class="gate-hud-label">CSP / LIVE DECISION PROCESS</div><div id="gateHudTitle" class="gate-hud-title">Checking available gates...</div><div id="gateHudTrail" class="gate-hud-trail">0 assignments · 0 rejections · 0 backtracks</div><div class="gate-hud-progress"><div id="gateHudBar"></div></div></div><div class="map-status"><div class="map-live"><i></i><span id="mapStatus">AIRFIELD / SCENARIO INITIALIZING</span></div><div class="map-note"><button id="routeFinalOnly" class="expand-btn route-final-btn" hidden aria-pressed="false">◎ FINAL PATH ONLY</button> <button id="resetView" class="expand-btn">↺ TOP VIEW</button> <button id="expandMap" class="expand-btn">⤢ FULL MAP</button></div></div>
+<div class="map-metrics"><div class="map-metric"><span>INCOMING FLIGHTS</span><strong id="metricFlights">—</strong></div><div class="map-metric"><span>AVAILABLE GATES</span><strong id="metricGates">—</strong></div><div class="map-metric"><span>AVG ARRIVAL DELAY</span><strong id="metricDelay">—</strong></div><div class="map-metric"><span>ON-TIME ARRIVALS</span><strong id="metricOnTime">—</strong></div></div>
+<div class="map-legend"><div class="legend-gate"><span><i class="key plane"></i> AIRCRAFT</span><span><i class="key path"></i> ARRIVAL TAXI</span><span><i class="key outbound"></i> DEPARTURE TAXI</span><span><i class="key nodes"></i> SEARCH EXPANSION</span></div><div class="legend-route"><span><i class="key path"></i> ACTIVE SEARCH PATH</span><span><i class="key discovered"></i> DISCOVERED CORRIDOR</span><span><i class="key rejected"></i> REJECTED / PRUNED</span><span><i class="key result"></i> FINAL ITINERARY</span></div></div>
+<div class="map-corner"><div class="north-mark">N↑</div><div class="scale-mark">← — 2.5 km SIMULATED — →</div></div>
+</div>
+<div class="analysis-dock">
+<div class="dock-head"><div><span class="micro">DECISION / INSPECTION</span><strong id="dockTitle">Decision diagnostics</strong></div><div class="dock-tabs"><button data-dock="flight" class="active">AIRCRAFT</button><button data-dock="search">PATHFINDING</button><button data-dock="csp">GATE CSP</button><button data-dock="anneal">OPTIMIZATION</button></div></div>
+<div id="dockContent" class="dock-content"></div>
+</div>
+</main>
+<aside class="traffic-board"><div class="board-header"><div class="board-micro">ARRIVALS / ASSIGNED STANDS</div><h2>Aircraft queue</h2><p>Select an aircraft to see its inbound and outbound A* taxi routes, gate occupancy and runway takeoff.</p></div>
+<div class="board-summary"><span><i class="board-dot lime"></i> SOLVED</span><strong id="boardSolved">—</strong><span>FLIGHTS PLANNED</span></div>
+<div class="traffic-filter"><button data-filter="all" class="active">ALL</button><button data-filter="active">ACTIVE</button><button data-filter="delayed">DELAYED</button></div>
+<div class="flight-list" id="flightList"><div class="empty-message">Loading aircraft...</div></div>
+<div class="board-footer"><div><span>SIMULATION MODEL</span><strong>LANDING · GATE · TAXI OUT · TAKEOFF</strong></div><a href="/api/report" download>PROJECT REPORT ↗</a></div>
+</aside>
+<aside class="lab-board" id="labBoard" hidden>
+ <div class="lab-head"><span class="lab-overline">EXPERIMENT CONTROL / PERSISTED RESULTS</span><h2>Algorithm<br>analysis</h2><p>Run one method. Inspect each decision. Save the result. Compare against another run on identical inputs.</p></div>
+ <div class="lab-scroll">
+  <div class="lab-label">PROBLEM TYPE</div>
+  <div class="lab-segments" id="labDomains"><button data-lab-domain="route" class="active">01 / FLIGHT ROUTE</button><button data-lab-domain="schedule">02 / GATE ASSIGNMENT</button></div>
+  <div class="analysis-domain-description"><div><strong>ROUTE SEARCH</strong><span>Expanded airports · priority queue · candidate pruning</span></div><div><strong>GATE CONSTRAINTS</strong><span>Domain checks · rejection · backtracking · optimization</span></div></div>
+  <div id="labScenario" class="lab-scenario">Preparing experiment context...</div>
+  <div class="lab-route-controls" id="labRouteControls" hidden>
+   <label>FROM <select id="labOrigin"></select></label><label>TO <select id="labGoal"></select></label>
+   <label>VIA 1 (OPTIONAL) <select id="labVia1"><option value="">Direct / algorithm chooses</option></select></label><label>VIA 2 (OPTIONAL) <select id="labVia2"><option value="">No additional stop</option></select></label>
+   <label>WEATHER <select id="labWeather"><option value="clear">Clear skies</option><option value="monsoon">Monsoon</option><option value="storm">Storm</option></select></label>
+  </div>
+  <div id="labChallengeWrap" class="lab-challenge" hidden><label for="labChallenge">GATE TEST CASE</label><select id="labChallenge"><option value="normal">Current airport difficulty</option><option value="backtrack">3-aircraft conflict (shows real backtracking)</option></select><small>The conflict case deliberately creates a constrained gate allocation.</small></div>
+  <div class="lab-label">SELECT ONE ALGORITHM</div>
+  <select id="labAlgorithm" class="lab-algo-select" aria-label="Algorithm to run"><option value="astar">A* Search</option><option value="ucs">Uniform Cost Search</option><option value="greedy">Greedy Best-First</option></select>
+  <div id="labIterationsWrap" class="lab-iterations" hidden><label for="labIterations">ANNEALING ITERATIONS</label><input id="labIterations" type="number" min="30" max="2000" value="350"/></div>
+  <button id="labRun" class="lab-run"><span>RUN SELECTED ALGORITHM</span><b>↗</b></button>
+  <div id="labStatus" class="lab-status" role="status">Select a method, then run it. Nothing is pre-recorded.</div>
+  <div class="lab-block-head"><div><div class="lab-label">SAVED RUNS</div><strong id="labCount">0 RUNS</strong></div><button id="labExport" title="Download all saved runs for this scenario">↓ JSON</button></div>
+  <div id="labSaved" class="lab-saved"><p class="lab-empty">No experiments saved yet.</p></div>
+  <div class="lab-block-head"><div><div class="lab-label">SAME SCENARIO</div><strong>COMPARISON</strong></div><span class="lab-match">LOCKED INPUTS</span></div>
+  <div id="labCompare" class="lab-compare"><p class="lab-empty">Run at least two algorithms to compare them.</p></div>
+  <div class="lab-block-head"><div><div class="lab-label">SELECTED RUN</div><strong>REPLAY & ANALYSIS</strong></div><button id="labDelete" title="Delete the selected saved run" disabled>DELETE</button></div>
+  <div id="labStats" class="lab-stats"><p class="lab-empty">Select a saved run to replay its real Python trace.</p></div>
+  <div class="lab-playback"><button id="labReplay">▶ PLAY</button><button id="labBack">‹</button><button id="labNext">›</button><input id="labScrub" type="range" min="0" max="0" value="0" aria-label="Experiment trace step"/><span id="labProgress">0/0</span></div>
+  <label class="trace-speed-label" for="labSpeed">REPLAY SPEED <select id="labSpeed"><option value="3">Slow</option><option value="6" selected>Normal</option><option value="12">Fast</option><option value="25">Very fast</option></select></label>
+  <div id="labExplain" class="lab-explain">Algorithm decisions and measurements appear here.</div><div id="labEventTrail" class="lab-event-trail" aria-live="polite"></div>
+  <div class="lab-footnote">Path-search costs are comparable with path-search costs. CSP finds feasible schedules; annealing improves a CSP baseline. Execution time depends on this computer.</div>
+ </div>
+</aside>
+</div>
+<div class="status-footer"><div><span class="footer-key lime"></span> SIMULATED WORLD · REAL PYTHON ALGORITHMS</div><span id="engineMessage">Initializing model</span><span>A* / UCS / GREEDY / CSP / SIMULATED ANNEALING</span></div>
+</div>
+<div id="toast" role="status" class="toast" hidden></div>
+<script src="/static/replay-model.js"></script><script src="/static/webgl.js"></script><script src="/static/globe-fallback.js"></script><script src="/static/ops3d.js"></script><script src="/static/ops.js"></script><script src="/static/lab.js"></script>
+</body></html>
